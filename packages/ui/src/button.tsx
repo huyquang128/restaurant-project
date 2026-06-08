@@ -1,18 +1,18 @@
-"use client";
+import React from 'react';
+import { THEME_COLORS } from './colors';
 
-import { ReactNode } from "react";
-
-interface ButtonProps {
-  children: ReactNode;
-  className?: string;
-  appName: string;
+interface Props {
+  children: React.ReactNode;
+  variant: 'primary' | 'danger';
+  onClick?: () => void;
 }
 
-export const Button = ({ children, className, appName }: ButtonProps) => {
+export const MyButton = ({ children, variant, onClick }: Props) => {
+  const bgColor = variant === 'primary' ? THEME_COLORS.primary : THEME_COLORS.danger;
   return (
-    <button
-      className={className}
-      onClick={() => alert(`Hello from your ${appName} app!`)}
+    <button 
+      onClick={onClick}
+      style={{ backgroundColor: bgColor, color: 'white', padding: '10px 20px', border: 'none' }}
     >
       {children}
     </button>

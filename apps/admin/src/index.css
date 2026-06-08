@@ -1,0 +1,15 @@
+@import './styles/theme.css';
+@import 'tailwindcss/preflight.css' layer(base);
+
+:root {
+}
+
+html {
+    font-family: var(--font-sans);
+}
+
+body {
+    background: var(--color-background);
+    color: var(--color-text-primary);
+    min-height: 100vh;
+}
